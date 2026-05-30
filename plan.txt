@@ -1,0 +1,344 @@
+===========================================
+   NEXT DIRECT CLONE - PROJECT PLAN
+===========================================
+
+-------------------------------------------
+1. PROJECT OVERVIEW
+-------------------------------------------
+Project Name: Next Direct Clone
+Tech Stack: React.js + Tailwind CSS + Vite
+Reference Site: https://www.nextdirect.com/in/en
+Purpose: Learning project to practice React
+         components, routing, state management,
+         and responsive design.
+
+-------------------------------------------
+2. ALL PAGES TO BUILD
+-------------------------------------------
+
+PAGE 1: Home Page (/)
+- Top announcement bar (delivery info etc)
+- Navbar with logo, search, account, favourites, bag
+- Mobile hamburger menu
+- Hero banner section (big images/videos)
+- Category quick links (Women, Men, Girls, Boys, Baby, Home)
+- Featured products section
+- Promotional banners (Summer Shop, Holiday Shop)
+- Footer
+
+PAGE 2: Women Page (/women)
+- Same Navbar
+- Category banner at top
+- Filter sidebar (size, color, price, type)
+- Product grid (product cards)
+- Pagination or Load More button
+- Same Footer
+
+PAGE 3: Men Page (/men)
+- Same as Women page structure
+- Different products and banner
+
+PAGE 4: Girls Page (/girls)
+- Same as Women page structure
+- Different products and banner
+
+PAGE 5: Boys Page (/boys)
+- Same as Women page structure
+- Different products and banner
+
+PAGE 6: Baby Page (/baby)
+- Same as Women page structure
+- Different products and banner
+
+PAGE 7: Summer Shop Page (/summer-shop)
+- Promotional banner at top
+- Product grid with summer items
+- Same Navbar and Footer
+
+PAGE 8: Home/Homeware Page (/homeware)
+- Same as category page structure
+- Products related to home decor, furniture etc
+
+PAGE 9: Brands Page (/brands)
+- List of all brands with logos
+- Click on brand shows that brand's products
+
+PAGE 10: Product Listing Page (/category/[name])
+- This is the page you see when you click any category
+- Breadcrumb (Home > Women > Tops)
+- Filter sidebar:
+    * Price range
+    * Size
+    * Color
+    * Product type
+    * Brand
+- Sort by dropdown (Newest, Price low-high, Price high-low)
+- Product grid (3 or 4 columns on desktop, 2 on mobile)
+- Each product card shows:
+    * Product image
+    * Add to Favourites button (heart icon)
+    * Product name
+    * Price
+    * Color options (small color dots)
+    * Rating stars
+- Pagination
+
+PAGE 11: Product Detail Page (/product/[id])
+- Breadcrumb
+- Product images gallery (main image + thumbnails)
+- Product name
+- Price
+- Rating and number of reviews
+- Color selector
+- Size selector
+- Size guide link
+- Add to Bag button
+- Add to Favourites button
+- Product description
+- Delivery and returns info accordion
+- You may also like section (related products)
+- Recently viewed section
+
+PAGE 12: Shopping Bag Page (/bag)
+- List of items added to bag
+- Each item shows: image, name, size, color, price, quantity
+- Remove item button
+- Update quantity option
+- Order summary on right side:
+    * Subtotal
+    * Delivery charge
+    * Total
+- Checkout button
+- Continue Shopping link
+
+PAGE 13: Favourites Page (/favourites)
+- Grid of products user has saved
+- Each card same as product card
+- Remove from favourites option
+- Add to Bag from here
+- If not logged in, show login prompt
+
+PAGE 14: Login Page (/login)
+- Email input
+- Password input
+- Sign In button
+- Forgot password link
+- Link to Register page
+- Simple clean centered layout
+
+PAGE 15: Register Page (/register)
+- First name, Last name inputs
+- Email input
+- Password input
+- Confirm password input
+- Register button
+- Link to Login page
+
+PAGE 16: Returns Information Page (/help/returns)
+- Static content page
+- How to return items
+- Return policy details
+- Step by step return process
+
+PAGE 17: Delivery Information Page (/help/delivery)
+- Static content page
+- Delivery options and prices
+- Delivery timeframes
+- International delivery info
+
+PAGE 18: Contact Us Page (/help/contact)
+- Contact form (name, email, subject, message)
+- Submit button
+- Customer service hours info
+- Alternative contact methods
+
+PAGE 19: Product Recall Page (/recall)
+- Static page
+- List of recalled products
+- Safety information
+
+PAGE 20: Media & Press Page (/media)
+- Static page
+- Press contact information
+- Press releases
+
+PAGE 21: The Company Page (/company)
+- About Next brand
+- Company history
+- Values and mission
+
+PAGE 22: NEXT Careers Page (/careers)
+- Job listings or redirect
+- Company culture info
+
+PAGE 23: Privacy & Cookie Policy Page (/privacy)
+- Static legal content page
+
+PAGE 24: Terms & Conditions Page (/terms)
+- Static legal content page
+
+-------------------------------------------
+3. COMPONENTS TO BUILD (REUSABLE)
+-------------------------------------------
+
+LAYOUT COMPONENTS (used on every page):
+- Navbar
+  * TopBar (announcement strip)
+  * Logo
+  * SearchBar
+  * NavLinks (Girls, Boys, Baby, Women, Men etc)
+  * IconGroup (Account, Favourites, Bag icons)
+  * MobileMenu (hamburger sidebar)
+
+- Footer
+  * FooterLinks (Help, Privacy, Departments, Other)
+  * SocialIcons
+  * CopyrightText
+
+PRODUCT COMPONENTS:
+- ProductCard
+  * ProductImage
+  * FavouriteButton (heart icon, toggleable)
+  * ProductName
+  * ProductPrice
+  * ColorOptions (small dots)
+  * RatingStars
+
+- ProductGrid (renders list of ProductCards)
+- ProductFilters (sidebar with all filter options)
+- SortDropdown
+
+HOME PAGE COMPONENTS:
+- HeroBanner (big video/image slider)
+- CategoryCard (image + label like "WOMEN")
+- CategoryGrid (row of CategoryCards)
+- PromoBanner (full width promotional image)
+
+PRODUCT DETAIL COMPONENTS:
+- ImageGallery (main + thumbnails)
+- ColorSelector
+- SizeSelector
+- SizeGuideModal
+- AccordionItem (for description, delivery info)
+- RelatedProducts
+
+BAG COMPONENTS:
+- BagItem (single item row)
+- OrderSummary
+
+UI COMPONENTS (small reusable pieces):
+- Button (primary, secondary styles)
+- Input (text, email, password)
+- Breadcrumb
+- Pagination
+- LoadingSpinner
+- Modal
+- Toast/Notification (item added to bag etc)
+- Badge (sale, new in labels)
+
+-------------------------------------------
+4. DATA / STATE TO MANAGE
+-------------------------------------------
+
+- Products list (fake data / JSON file)
+- Shopping Bag items (how many, which products)
+- Favourites list (which products are saved)
+- User login status (logged in or not)
+- Active filters on listing page
+- Search query
+
+-------------------------------------------
+5. FOLDER STRUCTURE PLAN
+-------------------------------------------
+
+src/
+  components/
+    layout/
+      Navbar.jsx
+      Footer.jsx
+      TopBar.jsx
+      MobileMenu.jsx
+    product/
+      ProductCard.jsx
+      ProductGrid.jsx
+      ProductFilters.jsx
+    ui/
+      Button.jsx
+      Input.jsx
+      Breadcrumb.jsx
+      Badge.jsx
+  pages/
+    Home.jsx
+    Women.jsx
+    Men.jsx
+    Girls.jsx
+    Boys.jsx
+    Baby.jsx
+    SummerShop.jsx
+    Homeware.jsx
+    Brands.jsx
+    ProductListing.jsx
+    ProductDetail.jsx
+    Bag.jsx
+    Favourites.jsx
+    Login.jsx
+    Register.jsx
+    help/
+      Returns.jsx
+      Delivery.jsx
+      Contact.jsx
+  data/
+    products.js  (fake product data)
+  context/
+    BagContext.jsx
+    FavouritesContext.jsx
+    AuthContext.jsx
+  assets/
+    images/
+
+-------------------------------------------
+6. BUILD ORDER (what to build first)
+-------------------------------------------
+
+PHASE 1 - Foundation
+  Step 1: Project setup (Vite + Tailwind + React Router)
+  Step 2: Folder structure
+  Step 3: Fake product data file
+  Step 4: Navbar component
+  Step 5: Footer component
+
+PHASE 2 - Core Pages
+  Step 6: Home page
+  Step 7: Product Listing page + ProductCard
+  Step 8: Product Detail page
+
+PHASE 3 - Features
+  Step 9: Shopping Bag (with Context)
+  Step 10: Favourites (with Context)
+  Step 11: Login and Register pages
+
+PHASE 4 - Remaining Pages
+  Step 12: All static/help pages
+  Step 13: Brands, Careers, Company pages
+
+PHASE 5 - Polish
+  Step 14: Mobile responsiveness check
+  Step 15: Animations and hover effects
+  Step 16: Final cleanup and GitHub push
+
+-------------------------------------------
+7. NOTES FOR YOURSELF
+-------------------------------------------
+
+- Always build mobile first, then desktop
+- Every page must have Navbar and Footer
+- ProductCard is your most reused component,
+  build it carefully
+- Use React Router for all navigation, never
+  use <a> tags for internal links
+- Use <Link> from react-router-dom instead
+- Keep components small and single purpose
+- When stuck, check: reactrouter.com and
+  tailwindcss.com docs
+
+===========================================
